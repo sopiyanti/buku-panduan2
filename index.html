@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Book Pemilik Dessert | DessertBloom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #f58bb5;
+    --pink-dark: #e85d94;
+    --pink-light: #fff0f6;
+    --pink-soft: #ffe0ec;
+    --cream: #fffaf5;
+    --brown: #704653;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #f5cada55;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--pink-dark);
+}
+
+.logo span {
+    color: var(--brown);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--brown);
+    margin-left: 25px;
+    font-weight: 700;
+}
+
+nav a:hover {
+    color: var(--pink-dark);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--pink-dark);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 800;
+    border: none;
+    transition: .3s;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #e85d9433;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    background: #d9447d;
+}
+
+.hero {
+    background:
+        radial-gradient(circle at 10% 15%, #ffffff 0 50px, transparent 51px),
+        radial-gradient(circle at 90% 85%, #ffffff99 0 100px, transparent 101px),
+        linear-gradient(135deg, #ffe4ef, #f9b6d0);
+    padding: 85px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 580px;
+    overflow: hidden;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.label {
+    display: inline-block;
+    background: white;
+    color: var(--pink-dark);
+    padding: 9px 18px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #713b50;
+}
+
+.hero h1 span {
+    color: #e64f8b;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.book {
+    width: 300px;
+    min-height: 410px;
+    background: #fff;
+    border-radius: 25px;
+    transform: rotate(4deg);
+    box-shadow: 15px 20px 35px #b64f7740;
+    padding: 25px;
+    text-align: center;
+    border: 8px solid #fff4f8;
+    position: relative;
+}
+
+.book::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 15px;
+    bottom: 15px;
+    width: 5px;
+    border-radius: 10px;
+    background: #f8c1d8;
+}
+
+.book .cover {
+    background: linear-gradient(145deg, #ffd9e9, #f58bb5);
+    height: 100%;
+    min-height: 350px;
+    border-radius: 17px;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.book .emoji {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.book h2 {
+    font-family: 'Playfair Display', serif;
+    color: #8a3d5c;
+    font-size: 25px;
+    line-height: 1.4;
+}
+
+.book p {
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.book small {
+    background: white;
+    color: #db5289;
+    padding: 8px 14px;
+    border-radius: 30px;
+    margin-top: 20px;
+    font-weight: 900;
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 12px;
+    color: #713b50;
+}
+
+.section-title p {
+    color: #a27685;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    border: 2px solid #ffe1ed;
+    box-shadow: 0 8px 25px #e8a8c222;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card .icon {
+    font-size: 42px;
+    background: var(--pink-light);
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #d84d83;
+}
+
+.card p {
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.benefit {
+    background: #fff0f6;
+}
+
+.benefit-box {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.benefit-illustration {
+    flex: 1;
+    background: #ffd4e5;
+    border-radius: 35px;
+    padding: 55px;
+    text-align: center;
+}
+
+.benefit-illustration div {
+    font-size: 110px;
+}
+
+.benefit-content {
+    flex: 1;
+}
+
+.benefit-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.benefit-content ul {
+    list-style: none;
+}
+
+.benefit-content li {
+    margin-bottom: 15px;
+    line-height: 1.7;
+    font-weight: 700;
+}
+
+.benefit-content li::before {
+    content: "💗 ";
+}
+
+.cta {
+    text-align: center;
+    background: linear-gradient(135deg, #f58bb5, #ee6fa3);
+    color: white;
+    border-radius: 35px;
+    margin: 40px 8%;
+    padding: 60px 30px;
+}
+
+.cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.cta .btn {
+    background: white;
+    color: #e34f88;
+}
+
+footer {
+    background: #713b50;
+    color: white;
+    padding: 35px 8%;
+    text-align: center;
+}
+
+footer p {
+    margin-top: 10px;
+    color: #ffe0ec;
+    font-size: 14px;
+}
+
+@media(max-width: 800px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav .links {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 6%;
+    }
+
+    .hero-image {
+        margin-top: 25px;
+    }
+
+    .book {
+        width: 270px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .benefit-box {
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 550px) {
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .section-title h2,
+    .benefit-content h2,
+    .cta h2 {
+        font-size: 30px;
+    }
+
+    .cta {
+        margin: 20px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🍓 Dessert<span>Bloom</span></div>
+    <div class="links">
+        <a href="#beranda">Beranda</a>
+        <a href="#isi">Isi E-Book</a>
+        <a href="#manfaat">Manfaat</a>
+    </div>
+    <a href="#download" class="btn">E-Book Gratis</a>
+</nav>
+
+<section class="hero" id="beranda">
+
+    <div class="hero-text">
+        <div class="label">🍰 E-BOOK GRATIS UNTUK PEMILIK DESSERT</div>
+
+        <h1>Saatnya Usaha Dessert Kamu <span>Naik Level!</span></h1>
+
+        <p>
+            Pelajari cara mempromosikan produk, menarik pelanggan,
+            membangun brand, dan mengembangkan bisnis dessert melalui
+            platform digital dengan panduan yang mudah dipahami.
+        </p>
+
+        <a href="#download" class="btn">💗 Dapatkan E-Book Gratis</a>
+    </div>
+
+    <div class="hero-image">
+        <div class="book">
+            <div class="cover">
+                <div class="emoji">🍓🧁</div>
+                <h2>Panduan Mengembangkan Usaha Dessert</h2>
+                <p>Melalui Platform Digital</p>
+                <small>FREE E-BOOK</small>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section id="isi">
+
+    <div class="section-title">
+        <h2>🍓 Apa yang Akan Kamu Pelajari?</h2>
+        <p>
+            Panduan sederhana yang bisa membantu usaha dessert kamu
+            berkembang dan semakin dikenal banyak orang.
+        </p>
+    </div>
+
+    <div class="features">
+
+        <div class="card">
+            <div class="icon">📸</div>
+            <h3>Foto Produk Menarik</h3>
+            <p>Pelajari cara menampilkan dessert agar terlihat menarik,
+            menggugah selera, dan membuat calon pelanggan tertarik.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛍️</div>
+            <h3>Penjualan Online</h3>
+            <p>Kenali cara mempermudah pelanggan melihat katalog
+            dan melakukan pemesanan secara online.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎂</div>
+            <h3>Pengembangan Produk</h3>
+            <p>Temukan ide variasi menu, rasa, ukuran, dan tampilan
+            produk yang sesuai dengan minat pelanggan.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💰</div>
+            <h3>Menentukan Harga</h3>
+            <p>Ketahui pentingnya menghitung modal, biaya produksi,
+            dan keuntungan sebelum menentukan harga jual.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💌</div>
+            <h3>Membangun Kepercayaan</h3>
+            <p>Berikan pelayanan yang baik, informasi produk yang jelas,
+            serta pengalaman pemesanan yang menyenangkan.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="benefit" id="manfaat">
+    <div class="benefit-box">
+
+        <div class="benefit-illustration">
+            <div>🍰🍓🎀</div>
+            <h2 style="color:#d84d83;">Sweet Business, Big Dreams!</h2>
+            <p style="margin-top:12px;">Mulai kembangkan bisnis dessert kamu hari ini.</p>
+        </div>
+
+        <div class="benefit-content">
+            <h2>Kenapa E-Book Ini Cocok untuk Kamu?</h2>
+
+            <ul>
+                <li>Bahasa mudah dipahami oleh pemula.</li>
+                <li>Tips praktis yang bisa langsung diterapkan.</li>
+                <li>Cocok untuk dessert box, brownies, pudding, cake, dan bakery.</li>
+                <li>Belajar memanfaatkan platform digital untuk bisnis.</li>
+                <li>Gratis dan bisa dibaca kapan saja.</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<section id="download">
+    <div class="cta">
+        <h2>Yuk, Kembangkan Usaha Dessert Kamu! 🍓</h2>
+        <p>
+            Dapatkan panduan gratis dan mulai buat usaha dessert kamu
+            semakin dikenal oleh lebih banyak pelanggan.
+        </p>
+        <a href="ebook/Buku panduan bisnis dessert.pdf"
+   class="btn"
+   download="e-book pemilik toko.pdf">
+   📖 Download E-Book Gratis
+</a>
+    </div>
+</section>
+
+<footer>
+    <h2>🍓 DessertBloom</h2>
+    <p>Platform pemesanan dessert yang manis, praktis, dan mudah digunakan.</p>
+    <p>© 2026 DessertBloom. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
